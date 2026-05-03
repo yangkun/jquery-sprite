@@ -69,15 +69,15 @@
 		};
 		this.go = function() {
 			if(timer) base.stop();
-			if(!timer) timer = setInterval(this.next, opts.interval);
+			else timer = setInterval(this.next, opts.interval);
 		};
 		this.revert = function() {
 			if(timer) base.stop();
-			if(!timer) timer = setInterval(this.prev, opts.interval);
+			else timer = setInterval(this.prev, opts.interval);
 		};
 		this.stop = function() {
 			if(timer) {
-				clearTimeout(timer);
+				clearInterval(timer);
 				timer = null;
 			}
 		};
@@ -99,7 +99,7 @@
 		this.offset = function(x,y) {
 			offx = x;
 			offy = y;
-			_setSprite(0,0,false);
+			_setSprite(base, row, col, false);
 		};
 		
 		return this.each(function(index, el) {
